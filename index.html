@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlatMate - Laptop Optimized</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-window" id="appWrapper">
+        
+        <div class="screen active-view" id="landing-screen">
+            <div class="logo">
+                <span class="white-text">College</span><span class="green-text">Mate</span><sup>®</sup>
+            </div>
+            <p class="tagline">India’s biggest community for <br>shared accommodation</p>
+            <button class="cta-btn" id="joinBtn">Join the Community</button>
+        </div>
+
+        <div class="screen" id="auth-screen" style="display: none;">
+            <div class="auth-desktop-split">
+                <div class="auth-brand-side">
+                    <div class="logo">
+                        <span class="white-text">College</span><span class="green-text">Mate</span><sup>®</sup>
+                    </div>
+                    <p>Connecting thousands of room seekers across India daily.</p>
+                </div>
+                <div class="auth-form-side">
+                    <div class="auth-container-box">
+                        <h2 class="auth-title" id="formTitle">Login/Register</h2>
+                        <p class="auth-subtitle" id="formSubtitle">Enter your credentials to manage your ideal home space.</p>
+
+                        <form id="authForm">
+                            <div class="input-group" id="phoneGroup">
+                                <span class="country-code">+91</span>
+                                <input type="tel" id="phoneNumber" class="auth-input" placeholder="enter number" pattern="[0-9]{10}" required>
+                            </div>
+
+                            <div class="input-group" id="emailGroup" style="display: none;">
+                                <input type="email" id="emailAddress" class="auth-input" placeholder="enter your email id">
+                            </div>
+
+                            <div id="dynamicFieldsArea" style="display: none;">
+                                <div id="nameFieldGroup" style="display: none;">
+                                    <label class="input-label">Your Name</label>
+                                    <div class="input-group">
+                                        <input type="text" id="studentName" class="auth-input" placeholder="Enter your full name">
+                                    </div>
+                                </div>
+
+                                <label class="input-label" id="passwordLabel">Enter Password</label>
+                                <div class="input-group">
+                                    <input type="password" id="userPassword" class="auth-input" placeholder="••••••••">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="submit-btn" id="actionBtn">Continue</button>
+                        </form>
+
+                        <div class="divider">or</div>
+
+                        <button type="button" class="google-btn" id="googleAuthBtn">
+                            <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/web-24dp/copy_of_24dp.png" alt="Google">
+                            Continue with Google Email
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="dashboard-screen" style="display: none;">
+            <div class="sidebar">
+                <div class="logo">
+                    <span class="dark-text">College</span><span class="green-text">Mate</span>
+                </div>
+                <nav class="sidebar-nav-container">
+                    <a href="#" class="nav-item active" id="navHome">🏠 Home</a>
+                    <a href="#" class="nav-item" id="navMatches">🤝 Matches</a>
+                    <a href="#" class="nav-item" id="navChat">💬 Chat</a>
+                    <a href="#" class="nav-item" id="navMore">⚙️ More</a>
+                </nav>
+            </div>
+
+            <div class="main-content">
+                
+                <div id="home-view" class="dashboard-view">
+                    <div class="dashboard-header">
+                        <div class="welcome-text">
+                            <h1 id="welcomeGreeting">Hi User</h1>
+                            <h1>Let's find your perfect <span>FlatMate</span></h1>
+                        </div>
+                        <img src="https://photosking.net/wp-content/uploads/2024/05/no-dp_16.webp" class="profile-avatar global-user-avatar" alt="Profile Avatar">
+                    </div>
+
+                    <div class="search-container">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" placeholder="Search location, society name, area...">
+                    </div>
+
+                    <h2 class="section-title">Our Services</h2>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="icon-circle">🛡️</div>
+                            <h3>Tenant<br>Verification</h3>
+                        </div>
+                        <div class="service-card">
+                            <div class="icon-circle">🔑</div>
+                            <h3>Rental<br>Agreement</h3>
+                        </div>
+                        <div class="service-card">
+                            <div class="icon-circle">📄</div>
+                            <h3>Rental<br>Receipt</h3>
+                        </div>
+                        <div class="service-card">
+                            <div class="icon-circle">🏢</div>
+                            <h3>Manage<br>Flat</h3>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-row">
+                        <div class="info-card">
+                            <h2 class="section-title">My Team</h2>
+                            <div class="team-avatars">
+                                <img src="https://photosking.net/wp-content/uploads/2024/05/no-dp_16.webp" class="profile-avatar global-user-avatar" alt="Team member">
+                                <div class="add-team-btn">➔</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="matches-view" class="dashboard-view" style="display: none;">
+                    <div class="matches-header">
+                        <div class="tabs-container">
+                            <button class="tab-btn active" id="tabRooms">Rooms</button>
+                            <button class="tab-btn" id="tabRoommates">Roommates</button>
+                        </div>
+                        <button class="action-outline-btn" id="openPostModalBtn">+ Post Listing</button>
+                    </div>
+
+                    <p class="matches-banner">You can make a team & find flats together <a href="#">Create Team ➔</a></p>
+                    <div class="listings-desktop-grid" id="listingsTarget"></div>
+                </div>
+
+                <div id="chat-view" class="dashboard-view" style="display: none;">
+                    <div class="chat-layout-container">
+                        <div class="chat-sidebar-panel">
+                            <h2 class="chat-panel-title">Conversations</h2>
+                            <div class="chat-threads-list" id="chatThreadsTarget"></div>
+                        </div>
+
+                        <div class="chat-window-pane">
+                            <div class="active-chat-header" id="activeChatHeader">
+                                <p style="color: #7f8c8d;">Select a match profile to begin messaging</p>
+                            </div>
+                            <div class="chat-messages-stream" id="chatMessageStream">
+                                <div class="chat-empty-state">
+                                    <span>💬</span>
+                                    <p>Your inbox is secure and encrypted.</p>
+                                </div>
+                            </div>
+                            <form class="chat-input-bar" id="chatInputBar" style="display: none;">
+                                <input type="text" id="chatMessageInput" placeholder="Type a message..." required autocomplete="off">
+                                <button type="submit" class="chat-send-btn">Send ➔</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="more-view" class="dashboard-view" style="display: none;">
+                    <div class="more-profile-section">
+                        <div class="avatar-container">
+                            <img src="https://photosking.net/wp-content/uploads/2024/05/no-dp_16.webp" class="more-user-avatar global-user-avatar" id="avatarDisplayImage" alt="User Avatar">
+                            <label for="moreAvatarUpload" class="avatar-edit-badge" title="Upload profile picture">✏️</label>
+                            <input type="file" id="moreAvatarUpload" accept="image/*" style="display: none;">
+                        </div>
+                        <div class="profile-meta-details">
+                            <div class="profile-name-row">
+                                <input type="text" id="profileNameInput" class="editable-profile-input name-style" value="Aryan Arya" title="Click to edit name">
+                            </div>
+                            <div class="profile-phone-row">
+                                <span class="gender-tag">Male</span> | <input type="tel" id="profilePhoneInput" class="editable-profile-input phone-style" value="8789932517" title="Click to edit number">
+                            </div>
+                        </div>
+                        <div class="notification-bell">🔔</div>
+                    </div>
+
+                    <h3 class="more-group-heading">More Controls</h3>
+                    <div class="controls-grid-layout">
+                        <div class="control-menu-card" id="ctrlEditRequirement">
+                            <span class="control-card-text">Edit Requirement</span>
+                            <span class="control-card-arrow">➔</span>
+                        </div>
+                        <div class="control-menu-card" id="ctrlRemoveListing">
+                            <span class="control-card-text">Remove Listing</span>
+                            <span class="control-card-arrow">➔</span>
+                        </div>
+                        <div class="control-menu-card" id="ctrlSetPreferences">
+                            <span class="control-card-text">Set Preferences</span>
+                            <span class="control-card-arrow">➔</span>
+                        </div>
+                    </div>
+
+                    <h3 class="more-group-heading">Take Professional Help</h3>
+                    <p class="professional-help-subtext">Let our Relationship Manager find Flatmate for you.</p>
+
+                    <div class="list-navigation-options">
+                        <div class="list-nav-row">
+                            <div>
+                                <span class="list-nav-title">My Team</span>
+                                <span class="list-nav-subtitle">Manage team mates from here.</span>
+                            </div>
+                            <span class="control-card-arrow">➔</span>
+                        </div>
+                        <div class="list-nav-row">
+                            <div>
+                                <span class="list-nav-title">About Us</span>
+                                <span class="list-nav-subtitle">Know who we are and what are we trying to do.</span>
+                            </div>
+                            <span class="control-card-arrow">➔</span>
+                        </div>
+                        <div class="list-nav-row">
+                            <div>
+                                <span class="list-nav-title">Contact Us</span>
+                                <span class="list-nav-subtitle">We are always here for you.</span>
+                            </div>
+                            <span class="control-card-arrow">➔</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="listingModal" style="display: none;">
+        <div class="modal-card">
+            <h3 class="modal-title" id="modalHeadingTitle">Post Available Room</h3>
+            <form id="modalForm">
+                <div class="form-field">
+                    <label>Location / Society Address</label>
+                    <input type="text" id="formLocation" placeholder="e.g. Golf Gardenia, Alpha-2" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Monthly Rent / Budget (₹)</label>
+                        <input type="number" id="formRent" placeholder="e.g. 6000" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Contact Phone Number</label>
+                        <input type="tel" id="formPhone" placeholder="10 Digit Number" pattern="[0-9]{10}" required>
+                    </div>
+                </div>
+                <div class="form-field" id="genderFieldGroup">
+                    <label>Looking For</label>
+                    <select id="formGender">
+                        <option value="Any">Any Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label>Upload Image</label>
+                    <input type="file" id="formImage" accept="image/*">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="closeModalBtn">Cancel</button>
+                    <button type="submit" class="btn-submit" id="btnSubmitListing">Publish Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="preferencesModal" style="display: none;">
+        <div class="modal-card preferences-modal-width">
+            <div class="pref-modal-header">
+                <h3>Choose your preferences</h3>
+                <p>Choose atleast 5 preferences for better result</p>
+                <span class="close-pref-x" id="closePrefModalX">✕</span>
+            </div>
+
+            <div class="preferences-grid-container">
+                <div class="pref-item-bubble" data-pref="Night Owl">
+                    <div class="pref-icon-wrapper">🦉</div>
+                    <span>Night Owl</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Early Bird">
+                    <div class="pref-icon-wrapper">🦚</div>
+                    <span>Early Bird</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Studious">
+                    <div class="pref-icon-wrapper">📚</div>
+                    <span>Studious</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Fitness Freak">
+                    <div class="pref-icon-wrapper">🏋️‍♂️</div>
+                    <span>Fitness Freak</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Sporty">
+                    <div class="pref-icon-wrapper">⚽</div>
+                    <span>Sporty</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Wanderer">
+                    <div class="pref-icon-wrapper">🚗</div>
+                    <span>Wanderer</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Party Lover">
+                    <div class="pref-icon-wrapper">🥳</div>
+                    <span>Party Lover</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Pet Lover">
+                    <div class="pref-icon-wrapper">👩‍🦰</div>
+                    <span>Pet Lover</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Vegan">
+                    <div class="pref-icon-wrapper">🍃</div>
+                    <span>Vegan</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Non Alcoholic">
+                    <div class="pref-icon-wrapper">🚫🍾</div>
+                    <span>Non Alcoholic</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Music Lover">
+                    <div class="pref-icon-wrapper">🎸</div>
+                    <span>Music Lover</span>
+                </div>
+                <div class="pref-item-bubble" data-pref="Non Smoker">
+                    <div class="pref-icon-wrapper">🚭</div>
+                    <span>Non Smoker</span>
+                </div>
+            </div>
+
+            <button class="update-pref-cta-btn" id="btnUpdatePreferences">Update Preferences ➔</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
